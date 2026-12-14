@@ -105,12 +105,20 @@ ad-attack-detection/
 
 See [docs/setup-guide.md](docs/setup-guide.md) for full lab setup instructions.
 
-## [Results](performance_results.md)
+## Results
 
-- **12 MITRE ATT&CK techniques** detected
-- **4 automated response playbooks** implemented
-- **Mean Time to Detect (MTTD):** < 5 minutes
-- **Mean Time to Respond (MTTR):** < 2 minutes
+Validated in December 2026: 3 timed runs per technique, 11 in-scope techniques.
+
+| Metric | Result |
+|--------|--------|
+| Detection | 11 of 11 in-scope techniques detected in 3/3 runs |
+| Time to automated response | Mean 56 secs across techniques |
+| False positives | 0 alerts in a 30-minute idle baseline (not a production baseline) |
+| Known gaps | Silver Ticket, Pass-the-Ticket, AD Enumeration ([details](#detection-limitations--known-gaps)) |
+
+Time to automated response = attack start → playbook complete. It is dominated by the
+60 s Kibana rule interval and the 60 s orchestrator poll. Raw runs and methodology:
+[performance_results.md](performance_results.md).
 
 ## Author
 

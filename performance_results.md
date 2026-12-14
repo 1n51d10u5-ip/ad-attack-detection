@@ -13,36 +13,34 @@
 | # | Technique | ATT&CK ID | Run 1 | Run 2 | Run 3 | Detection Rate |
 |---|-----------|-----------|-------|-------|-------|----------------|
 | 1 | Brute Force | T1110 | ✅ | ✅ | ✅ | 100% |
-| 2 | LSASS Dump | T1003.001 | - | - | - | - |
+| 2 | LSASS Dump | T1003.001 | ✅ | ✅ | ✅ | 100% |
 | 3 | DCSync | T1003.006 | ✅ | ✅ | ✅ | 100% |
 | 4 | Kerberoasting | T1558.003 | ✅ | ✅ | ✅ | 100% |
 | 5 | AS-REP Roasting | T1558.004 | ✅ | ✅ | ✅ | 100% |
 | 6 | Golden Ticket | T1558.001 | ✅ | ✅ | ✅ | 100% |
-| 7 | Pass-the-Hash | T1550.002 | - | - | - | - |
-| 8 | Pass-the-Ticket | T1550.003 | ❌ | ❌ | ❌ | 0% |
-| 9 | PSExec | T1021.002 | ✅ | ✅ | ✅ | 100% |
-| 10 | AD Enumeration | T1069 | - | - | - | - |
-| 11 | GPO Abuse | T1484.001 | ✅ | ✅ | ✅ | 100% |
-| 12 | Defense Evasion | T1562.001 | - | - | - | - |
-| 13 | Log Clearing | T1070.001 | ✅ | ✅ | ✅ | 100% |
+| 7 | Pass-the-Hash | T1550.002 | ✅ | ✅ | ✅ | 100% |
+| 8 | PSExec | T1021.002 | ✅ | ✅ | ✅ | 100% |
+| 9 | GPO Abuse | T1484.001 | ✅ | ✅ | ✅ | 100% |
+| 10 | Defense Evasion | T1562.001 | ✅ | ✅ | ✅ | 100% |
+| 11 | Log Clearing | T1070.001 | ✅ | ✅ | ✅ | 100% |
 
 ## MTTR Results (Orchestrator-backed techniques)
 
-| Technique | ATT&CK ID | T1 (Attack) | T2 (Playbook Done) | MTTR |
-|-----------|-----------|-------------|-------------------|------|
-| Brute Force | T1110 | - | - | - |
-| LSASS Dump | T1003.001 | - | - | - |
-| DCSync | T1003.006 | - | - | - |
-| Kerberoasting | T1558.003 | - | - | - |
-| AS-REP Roasting | T1558.004 | - | - | - |
-| Golden Ticket | T1558.001 | - | - | - |
-| Pass-the-Hash | T1550.002 | - | - | - |
-| Pass-the-Ticket | T1550.003 | - | - | - |
-| PSExec | T1021.002 | - | - | - |
-| AD Enumeration | T1069 | - | - | - |
-| GPO Abuse | T1484.001 | - | - | - |
-| Defense Evasion | T1562.001 | - | - | - |
-| Log Clearing | T1070.001 | - | - | - |
+| Technique | ATT&CK ID | Run 1 | Run 2 | Run 3 | MTTR |
+|-----------|-----------|-------|-------|-------|------|
+| Brute Force | T1110 | 39 | 42 | 33 | 38 |
+| LSASS Dump | T1003.001 | 60	| 58 | 69 | 62 |
+| DCSync | T1003.006 | 55 | 42 | 56 | 51 |
+| Kerberoasting | T1558.003 | 70 | 75 | 59 | 68 |
+| AS-REP Roasting | T1558.004 | 31 | 47 | 51 | 43 |
+| Golden Ticket | T1558.001 | 69 | 84 | 72 | 75 |
+| Pass-the-Hash | T1550.002 | 61 | 56 | 45 | 54 |
+| Pass-the-Ticket | T1550.003 | - | - | - | - |
+| PSExec | T1021.002 | 23 | 35 | 38 | 32 |
+| AD Enumeration | T1069 | - | - | - | - |
+| GPO Abuse | T1484.001 | 46 | 78 | 68 | 64 |
+| Defense Evasion | T1562.001 | 71 | 91 | 84 | 82 |
+| Log Clearing | T1070.001 | 53 | 48 | 40 | 47 |
 
 ## False Positive Baseline
 - Observation period: 30 minutes
@@ -84,6 +82,10 @@ Refined query:
 Result: Eliminates false positives from legitimate AD replication while retaining detection
 of user-context DCSync attacks. High event count (30 per run) is expected — secretsdump
 replicates per-attribute, generating one 4662 per object.
+
+
+<!-- REMOVE UNWANTED INFO -->
+
 
 ### T1069 - AD Enumeration Detection Limitation
 Detection rule (Sysmon Event ID 3, destination port 389) only captures outbound LDAP
